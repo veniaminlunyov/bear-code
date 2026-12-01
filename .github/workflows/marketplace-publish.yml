@@ -22,7 +22,7 @@ jobs:
         github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ env.GIT_REF }}
       - name: Setup Node.js and pnpm
@@ -58,7 +58,7 @@ jobs:
           echo "Successfully created and pushed git tag v${current_package_version}"
       # vsce >= 4.0 (needed for --oidc) requires Node.js >= 22; the project itself stays on Node 20.
       - name: Setup Node.js 22 for vsce
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Publish Extension to VS Code Marketplace
